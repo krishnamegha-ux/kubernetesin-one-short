@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim  # <-- P, V, और C को Capital रखें
+metadata:
+  name: local-pvc
+  namespace: nginx           # इसे अपने nginx namespace में रखें
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi           # हमने 1GB की जगह 1Gi कर दिया है (Correct Format)
+  storageClassName: local-storage

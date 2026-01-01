@@ -1,0 +1,39 @@
+# filename: nginx-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  namespace: nginx
+  labels:
+    app: nginx
+spec:
+  replicas: 2 # हम Nginx के 2 पॉड्स चाहते हैं
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest # Nginx का लेटेस्ट इमेज
+        ports:
+        - containerPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  selector:
+    app: nginx # यह Service ऊपर बनाए गए Deployment के Pods को टारगेट करती है
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP # यह सर्विस केवल क्लस्टर के अंदर से एक्सेस की जा सकती है
+

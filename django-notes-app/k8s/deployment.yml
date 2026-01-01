@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes-app-deployment
+  namespace: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notes-app
+  template:
+    metadata:
+      labels:
+        app: notes-app
+    spec:
+      containers:
+      - name: notes-app-k8s
+        image: krishnamegha/notes-app-k8s:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+
+        env:
+        - name: DB_HOST
+          value: "mysql-service" # यह दूसरे namespace के लिए ज़रूरी है
+        - name: DB_PORT
+          value: "3306"
+        - name: DB_USER
+          value: "root"
+        - name: DB_PASSWORD
+          value: "password"      # यहाँ वही पासवर्ड डालें जो आपने MySQL में सेट किया था
+        - name: DB_NAME
+          value: "notes_db"      # यहाँ डेटाबेस का नाम लिखें (जो MySQL में बनाया था)

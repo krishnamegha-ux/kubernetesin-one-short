@@ -1,0 +1,21 @@
+kind: CronJob
+apiVersion: batch/v1
+metadata:
+   name: minute-backup
+   namespace: nginx
+spec:
+  schedul: "*/2 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: minute-backup
+        labels:
+          app: minute-backup
+
+        spec:
+          containers:
+          - name: backup-container
+            image:
+
+

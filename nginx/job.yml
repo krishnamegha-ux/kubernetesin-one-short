@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: demo-job
+  namespace: nginx
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: demo-job-pod
+      labels:
+        app: batch-task
+    spec:
+      # Pod Specification starts here
+      containers: # <-- 8 spaces अंदर
+      - name: batch-container # <-- 10 spaces अंदर
+        image: busybox:latest # <-- 12 spaces अंदर
+        command: ["sh" , "-c" , "echo Hello Dosto! && sleep 10"] # <-- 12 spaces अंदर
+      restartPolicy: Never # <-- 8 spaces अंदर (containers के level पर, Pod spec के नीचे)apiVersion: batch/v1
+kind: Job
+metadata:
+  name: demo-job
+  namespace: nginx
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: demo-job-pod
+      labels:
+        app: batch-task
+    spec:
+      # Pod Specification starts here
+      containers: # <-- 8 spaces अंदर
+      - name: batch-container # <-- 10 spaces अंदर
+        image: busybox:latest # <-- 12 spaces अंदर
+        command: ["sh" , "-c" , "echo Hello Dosto! && sleep 10"] # <-- 12 spaces अंदर
+      restartPolicy: Never # <-- 8 spaces अंदर (containers के level पर, Pod spec के नीचे)
